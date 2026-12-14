@@ -514,7 +514,29 @@ button:focus-visible {
     opacity: 0;
   }
 }
+/* GERÇEK ZAMANLI KART SÜRÜKLEME */
+.playing-card {
+  touch-action: pan-y;
+  will-change: transform;
+  cursor: grab;
+}
 
+.playing-card.dragging {
+  transition: none !important;
+  cursor: grabbing;
+  box-shadow:
+    0 25px 65px #000b,
+    0 0 35px #ff315b66,
+    inset 0 0 30px #ff315b22;
+}
+
+.playing-card.drag-right {
+  border-color: #ff789c;
+}
+
+.playing-card.drag-left {
+  border-color: #e9c18a;
+}
 @media(max-width:700px) {
   .categories {
     grid-template-columns: repeat(2, 1fr);
