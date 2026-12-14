@@ -1339,16 +1339,38 @@ function passCard() {
 }
 
 function animateSwipe(direction, callback) {
+  if (isCardAnimating) return;
+
+  isCardAnimating = true;
+
   const card = document.getElementById("playingCard");
 
-  card.classList.remove("swipe-left", "swipe-right");
+  card.classList.remove(
+    "dragging",
+    "drag-left",
+    "drag-right",
+    "swipe-left",
+    "swipe-right"
+  );
+
+  card.style.transition = "";
+  card.style.transform = "";
+  card.style.opacity = "1";
+
   void card.offsetWidth;
 
-  card.classList.add(direction === "right" ? "swipe-right" : "swipe-left");
+  card.classList.add(
+    direction === "right" ? "swipe-right" : "swipe-left"
+  );
 
   setTimeout(() => {
+    card.style.transform = "";
+    card.style.opacity = "1";
+    card.classList.remove("swipe-left", "swipe-right");
+
+    isCardAnimating = false;
     callback();
-  }, 400);
+  }, 430);
 }
 
 function showRoundEnd() {
