@@ -1739,17 +1739,55 @@ resetButton.addEventListener("click", resetGame);
 document.querySelector(".game-area").appendChild(resetButton);
 
 // Spotify oynatıcısı
+// ==========================================
+// SPOTIFY - ROMANTİK MÜZİK
+// ==========================================
+
 const spotifyPanel = document.createElement("section");
 
 spotifyPanel.className = "panel";
 spotifyPanel.style.marginTop = "18px";
-spotifyPanel.style.padding = "14px";
+spotifyPanel.style.padding = "18px";
+
 spotifyPanel.innerHTML = `
   <div style="
     color:#ffdce7;
     font-family:Georgia,serif;
-    font-size:16px;
-    margin-bottom:10px;
+    font-size:18px;
+    margin-bottom:8px;
+  ">♫ Birlikte dinleyin</div>
+
+  <p style="
+    color:#bd9aa7;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:15px;
+  ">
+    Oyununuz için romantik şarkıları Spotify'da keşfedin.
+  </p>
+
+  <a
+    href="https://open.spotify.com/search/romantic%20love%20songs"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="
+      display:block;
+      padding:13px;
+      text-align:center;
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      font-size:13px;
+      border-radius:12px;
+      background:linear-gradient(100deg,#a51f43,#ed416d);
+      box-shadow:0 5px 18px #ff315b33;
+    "
+  >
+    ♫ SPOTIFY'DA ROMANTİK MÜZİKLERİ AÇ
+  </a>
+`;
+
+document.querySelector(".game-area").appendChild(spotifyPanel);
   ">♫ Birlikte dinleyin</div>
 
   <iframe
