@@ -1,10 +1,10 @@
 {
   "name": "Neon Romantik Love Quest",
   "short_name": "Love Quest",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#120910",
-  "theme_color": "#190b13",
+  "background_color": "#10060b",
+  "theme_color": "#16070d",
   "icons": [
     {
       "src": "icon-192.png",
