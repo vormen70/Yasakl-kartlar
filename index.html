@@ -1474,39 +1474,87 @@ document.getElementById("completeButton").addEventListener("click", completeCard
 document.getElementById("passButton").addEventListener("click", passCard);
 
 // ==========================================
-// KART KAYDIRMA - DOKUNMATİK VE FARE
+// GERÇEK ZAMANLI KART SÜRÜKLEME
 // ==========================================
 
-const swipeCard = document.getElementById("cardStage");
+const swipeCard = document.getElementById("playingCard");
+
+let pointerStartX = 0;
+let pointerStartY = 0;
+let pointerActive = false;
+let isCardAnimating = false;
+
+function resetCardPosition() {
+  swipeCard.classList.remove("dragging", "drag-left", "drag-right");
+  swipeCard.style.transition = "transform .25s ease, opacity .25s ease";
+  swipeCard.style.transform = "";
+  swipeCard.style.opacity = "1";
+}
 
 swipeCard.addEventListener("pointerdown", event => {
-  if (!game.opened) return;
+  if (!game.opened || isCardAnimating || pointerActive) return;
 
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+
+  pointerActive = true;
   pointerStartX = event.clientX;
   pointerStartY = event.clientY;
-  pointerActive = true;
+
+  swipeCard.setPointerCapture(event.pointerId);
+  swipeCard.classList.add("dragging");
+
+  event.preventDefault();
 });
 
-swipeCard.addEventListener("pointerup", event => {
-  if (!pointerActive || !game.opened) return;
-
-  pointerActive = false;
+swipeCard.addEventListener("pointermove", event => {
+  if (!pointerActive || !game.opened || isCardAnimating) return;
 
   const deltaX = event.clientX - pointerStartX;
   const deltaY = event.clientY - pointerStartY;
 
-  if (Math.abs(deltaX) < 75) return;
-  if (Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+  const rotation = deltaX * 0.075;
 
-  if (deltaX > 0) {
-    completeCard();
+  swipeCard.style.transform =
+    `translateX(${deltaX}px) rotate(${rotation}deg)`;
+
+  swipeCard.style.opacity =
+    Math.max(0.55, 1 - Math.abs(deltaX) / 650);
+
+  swipeCard.classList.toggle("drag-right", deltaX > 15);
+  swipeCard.classList.toggle("drag-left", deltaX < -15);
+});
+
+swipeCard.addEventListener("pointerup", event => {
+  if (!pointerActive) return;
+
+  const deltaX = event.clientX - pointerStartX;
+  const deltaY = event.clientY - pointerStartY;
+
+  pointerActive = false;
+
+  swipeCard.classList.remove("dragging", "drag-left", "drag-right");
+
+  if (
+    Math.abs(deltaX) >= 100 &&
+    Math.abs(deltaX) > Math.abs(deltaY) * 1.2
+  ) {
+    swipeCard.style.transition = "none";
+    swipeCard.style.transform = "";
+    swipeCard.style.opacity = "1";
+
+    if (deltaX > 0) {
+      completeCard();
+    } else {
+      passCard();
+    }
   } else {
-    passCard();
+    resetCardPosition();
   }
 });
 
 swipeCard.addEventListener("pointercancel", () => {
   pointerActive = false;
+  resetCardPosition();
 });
 
 // ==========================================
