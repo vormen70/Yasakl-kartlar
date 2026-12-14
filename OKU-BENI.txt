@@ -1,0 +1,20 @@
+NEON ROMANTİK LOVE QUEST – TUTKU 1000% SÜRÜMÜ
+
+BU SÜRÜMDE
+- Ana ekranda 9 kategori bulunur.
+- Derin kategorisi kendi içinde dört seviyeye sahiptir: %25, %50, %75 ve %100.
+- Ayrı ana kategori olan “Tutku 200%” güncellenerek “Tutku 1000%” yapıldı.
+- Tutku 1000% içinde 25 görev vardır: öpüşme, karşılıklı izinle dokunma, kıyafet çıkarma/soyunma teması ve cinsel yakınlık hakkında görevler.
+- Görevler açık rıza, karşılıklı istek, korunma ve istediğiniz anda durma ilkelerine göre yazılmıştır. Bir taraf istemezse görev yapılmaz; pas hakkı kullanılabilir.
+- Kategori sayaçları, rastgele kart seçimi ve tekrar etmeme sistemi korunmuştur.
+- Spotify oynatıcı, ayrı ambiyans kontrolü, oyuncu puanları ve pas hakları korunmuştur.
+
+NASIL AÇILIR?
+1. ZIP dosyasına sağ tıklayıp “Tümünü Ayıkla” seçin.
+2. Açılan klasörde index.html dosyasına çift tıklayın.
+3. Ana ekranda “Tutku 1000%” kategorisini seçin.
+
+KONTROL NOTU
+- JavaScript sözdizimi kontrolü Node.js ile yapıldı.
+- Bu kontrol, her tarayıcıda tüm özelliklerin gerçek kullanım testinin yerine geçmez. Spotify için internet gerekir ve ilk çalma kullanıcı dokunuşu isteyebilir.
+- Canlı GitHub Pages sitesine yükleme yapılmadı. Önce yerel kopyada deneyin.
